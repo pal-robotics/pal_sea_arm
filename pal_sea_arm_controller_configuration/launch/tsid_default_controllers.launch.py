@@ -45,6 +45,7 @@ def declare_actions(
 
 def setup_controllers(context, *args, **kwargs):
     use_sim_time = read_launch_argument("use_sim_time", context)
+    is_sim = use_sim_time == "True"
     remappings = {"ARM_SIDE_PREFIX": ARM_PREFIX}
 
     config_dir = os.path.join(
@@ -54,23 +55,28 @@ def setup_controllers(context, *args, **kwargs):
     gains_dir = os.path.join(config_dir, "gains")
 
     controllers_to_spawn = [
-        ("cartesian_space_controller", "cartesian_space_controller.yaml", True)
+        ("cartesian_space_controller_robot_frame", True),
     ]
 
     actions = []
-    for base_name, yaml_file, spawn_inactive in controllers_to_spawn:
+    for base_name, spawn_inactive in controllers_to_spawn:
         controller_name = f"{ARM_PREFIX}_{base_name}"
 
-        param_file = os.path.join(config_dir, yaml_file)
+        param_file = os.path.join(config_dir, f"{base_name}.yaml")
         parsed_yaml = parse_parametric_yaml(
             source_files=[param_file], param_rewrites=remappings)
 
-        sim_postfix = "_sim" if use_sim_time == "True" else ""
+        sim_postfix = "_sim" if is_sim else ""
         gains_file = os.path.join(gains_dir, f"{base_name}{sim_postfix}.yaml")
-        if os.path.isfile(gains_file):
-            parsed_gains = parse_parametric_yaml(
-                source_files=[gains_file], param_rewrites=remappings)
-            parsed_yaml = merge_param_files([parsed_yaml, parsed_gains])
+        if not os.path.isfile(gains_file):
+            raise FileNotFoundError(
+                f"TSID gains file not found for '{controller_name}' "
+                f"({'sim' if is_sim else 'real robot'}): {gains_file}")
+        print(f"[tsid_default_controllers] {controller_name}: "
+              f"loading gains from {gains_file}")
+        parsed_gains = parse_parametric_yaml(
+            source_files=[gains_file], param_rewrites=remappings)
+        parsed_yaml = merge_param_files([parsed_yaml, parsed_gains])
 
         extra_args = ["--inactive"] if spawn_inactive else []
         actions.append(generate_load_controller_launch_description(

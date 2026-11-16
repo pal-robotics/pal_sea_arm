@@ -1,0 +1,41 @@
+${ARM_SIDE_PREFIX}_cartesian_space_controller_robot_frame:
+  ros__parameters:
+    type: tsid_controllers/CartesianSpaceController
+    update_rate: 1000
+    local_frame: false
+
+    # relative_pose: false
+
+    joint_state_names:
+      - ${ARM_SIDE_PREFIX}_1_joint
+      - ${ARM_SIDE_PREFIX}_2_joint
+      - ${ARM_SIDE_PREFIX}_3_joint
+      - ${ARM_SIDE_PREFIX}_4_joint
+      - ${ARM_SIDE_PREFIX}_5_joint
+      - ${ARM_SIDE_PREFIX}_6_joint
+      - ${ARM_SIDE_PREFIX}_7_joint
+
+    joint_command_names:
+      - ${ARM_SIDE_PREFIX}_1_joint
+      - ${ARM_SIDE_PREFIX}_2_joint
+      - ${ARM_SIDE_PREFIX}_3_joint
+      - ${ARM_SIDE_PREFIX}_4_joint
+      - ${ARM_SIDE_PREFIX}_5_joint
+      - ${ARM_SIDE_PREFIX}_6_joint
+      - ${ARM_SIDE_PREFIX}_7_joint
+
+    interface_name: position
+
+    ee_names:
+      - ${ARM_SIDE_PREFIX}_7_link
+
+    ee_vmax: 0.030
+
+    velocity_scaling: 0.5
+    acceleration_scaling: 0.05
+
+    enable_bounding_box: false
+    enable_collision_avoidance: false
+    stop_on_ee_collision: false
+    self_collision_d_max: 0.09
+    self_collision_d_min: 0.05
