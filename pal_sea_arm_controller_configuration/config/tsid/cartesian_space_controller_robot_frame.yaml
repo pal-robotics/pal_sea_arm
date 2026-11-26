@@ -36,6 +36,6 @@ ${ARM_SIDE_PREFIX}_cartesian_space_controller_robot_frame:
 
     enable_bounding_box: false
     enable_collision_avoidance: true
-    stop_on_ee_collision: false
+    stop_on_ee_collision: true
     self_collision_d_max: 0.08
     self_collision_d_min: 0.05
