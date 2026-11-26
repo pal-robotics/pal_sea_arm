@@ -30,6 +30,8 @@ ${ARM_SIDE_PREFIX}_cartesian_space_controller_robot_frame:
       - ${ARM_SIDE_PREFIX}_7_link
 
     ee_vmax: 0.030
+    ee_amax: 0.2
+    ee_omega_max: 5.0
 
     velocity_scaling: 0.5
     acceleration_scaling: 0.05
