@@ -12,22 +12,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+from dataclasses import dataclass
 import os
+
 from ament_index_python.packages import get_package_share_directory
+from controller_manager.launch_utils import generate_load_controller_launch_description
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, OpaqueFunction
-from controller_manager.launch_utils import generate_load_controller_launch_description
 from launch_pal.arg_utils import LaunchArgumentsBase, read_launch_argument
-from launch_pal.param_utils import parse_parametric_yaml, merge_param_files
+from launch_pal.param_utils import merge_param_files, parse_parametric_yaml
 from launch_pal.robot_arguments import CommonArgs
-
-from dataclasses import dataclass
 
 # This rig has a single arm (joints arm_1_joint .. arm_7_joint, no left/right
 # prefix) — unlike the dual-arm robots (Triago, Tiago Pro) this package's
 # yaml files were adapted from, which is why ARM_SIDE_PREFIX is fixed to
 # "arm" here rather than exposed as a "side" launch argument.
-ARM_PREFIX = "arm"
+ARM_PREFIX = 'arm'
 
 
 @dataclass(frozen=True)
@@ -44,41 +44,41 @@ def declare_actions(
 
 
 def setup_controllers(context, *args, **kwargs):
-    use_sim_time = read_launch_argument("use_sim_time", context)
-    is_sim = use_sim_time == "True"
-    remappings = {"ARM_SIDE_PREFIX": ARM_PREFIX}
+    use_sim_time = read_launch_argument('use_sim_time', context)
+    is_sim = use_sim_time == 'True'
+    remappings = {'ARM_SIDE_PREFIX': ARM_PREFIX}
 
     config_dir = os.path.join(
-        get_package_share_directory("pal_sea_arm_controller_configuration"),
-        "config", "tsid",
+        get_package_share_directory('pal_sea_arm_controller_configuration'),
+        'config', 'tsid',
     )
-    gains_dir = os.path.join(config_dir, "gains")
+    gains_dir = os.path.join(config_dir, 'gains')
 
     controllers_to_spawn = [
-        ("cartesian_space_controller_robot_frame", True),
+        ('cartesian_space_controller_robot_frame', True),
     ]
 
     actions = []
     for base_name, spawn_inactive in controllers_to_spawn:
-        controller_name = f"{ARM_PREFIX}_{base_name}"
+        controller_name = f'{ARM_PREFIX}_{base_name}'
 
-        param_file = os.path.join(config_dir, f"{base_name}.yaml")
+        param_file = os.path.join(config_dir, f'{base_name}.yaml')
         parsed_yaml = parse_parametric_yaml(
             source_files=[param_file], param_rewrites=remappings)
 
-        sim_postfix = "_sim" if is_sim else ""
-        gains_file = os.path.join(gains_dir, f"{base_name}{sim_postfix}.yaml")
+        sim_postfix = '_sim' if is_sim else ''
+        gains_file = os.path.join(gains_dir, f'{base_name}{sim_postfix}.yaml')
         if not os.path.isfile(gains_file):
             raise FileNotFoundError(
                 f"TSID gains file not found for '{controller_name}' "
                 f"({'sim' if is_sim else 'real robot'}): {gains_file}")
-        print(f"[tsid_default_controllers] {controller_name}: "
-              f"loading gains from {gains_file}")
+        print(f'[tsid_default_controllers] {controller_name}: '
+              f'loading gains from {gains_file}')
         parsed_gains = parse_parametric_yaml(
             source_files=[gains_file], param_rewrites=remappings)
         parsed_yaml = merge_param_files([parsed_yaml, parsed_gains])
 
-        extra_args = ["--inactive"] if spawn_inactive else []
+        extra_args = ['--inactive'] if spawn_inactive else []
         actions.append(generate_load_controller_launch_description(
             controller_name=controller_name,
             controller_params_file=parsed_yaml,
