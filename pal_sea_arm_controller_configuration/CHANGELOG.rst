@@ -15,6 +15,18 @@ Changelog for package pal_sea_arm_controller_configuration
 * Restructure launch files
 * Contributors: David ter Kuile, Noel Jimenez, davidterkuile
 
+Forthcoming
+-----------
+* Set ee trajectory acceleration and angular velocity
+* Fix flake8 errors in tsid_default_controllers launch file
+* add manipulation cube
+* change default param
+* add table collision
+* Add tsid self-collision config and enable collision avoidance
+* Load TSID gains for sim or real robot based on use_sim_time
+* add cartesian space controller
+* Contributors: silviamasiello, susannamastromauro
+
 2.10.2 (2026-11-18)
 -------------------
 * first align to mujoco-ros2-ros2_control

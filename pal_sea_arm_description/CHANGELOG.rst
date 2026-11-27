@@ -23,6 +23,11 @@ Changelog for package pal_sea_arm_description
 * Add arm model check in urdf
 * Contributors: David ter Kuile, Noel Jimenez, davidterkuile
 
+Forthcoming
+-----------
+* update yaw values for arm standalone
+* Contributors: susannamastromauro
+
 2.10.2 (2026-11-18)
 -------------------
 * remove anchor params
