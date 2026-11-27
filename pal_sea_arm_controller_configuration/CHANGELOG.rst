@@ -15,8 +15,8 @@ Changelog for package pal_sea_arm_controller_configuration
 * Restructure launch files
 * Contributors: David ter Kuile, Noel Jimenez, davidterkuile
 
-Forthcoming
------------
+2.10.3 (2026-11-27)
+-------------------
 * Set ee trajectory acceleration and angular velocity
 * Fix flake8 errors in tsid_default_controllers launch file
 * add manipulation cube
