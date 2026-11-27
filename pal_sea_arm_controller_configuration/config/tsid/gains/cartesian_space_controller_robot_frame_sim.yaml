@@ -1,0 +1,38 @@
+${ARM_SIDE_PREFIX}_cartesian_space_controller_robot_frame:
+  ros__parameters:
+    joint_pos_gain:
+      ${ARM_SIDE_PREFIX}_1_joint:
+        kp: 0.0
+        kd: 0.0
+      ${ARM_SIDE_PREFIX}_2_joint:
+        kp: 0.0
+        kd: 0.0
+      ${ARM_SIDE_PREFIX}_3_joint:
+        kp: 100.0
+        kd: 50.0
+      ${ARM_SIDE_PREFIX}_4_joint:
+        kp: 0.0
+        kd: 0.0
+      ${ARM_SIDE_PREFIX}_5_joint:
+        kp: 100.0
+        kd: 50.0
+      ${ARM_SIDE_PREFIX}_6_joint:
+        kp: 100.0
+        kd: 50.0
+      ${ARM_SIDE_PREFIX}_7_joint:
+        kp: 100.0
+        kd: 50.0
+    cartesian_gain:
+      ${ARM_SIDE_PREFIX}_7_link:
+        kp_x: 2000.0
+        kp_y: 2000.0
+        kp_z: 2000.0
+        kp_roll: 900.0
+        kp_pitch: 900.0
+        kp_yaw: 900.0
+        kd_x: 100.0
+        kd_y: 100.0
+        kd_z: 130.0
+        kd_roll: 70.0
+        kd_pitch: 70.0
+        kd_yaw: 90.0

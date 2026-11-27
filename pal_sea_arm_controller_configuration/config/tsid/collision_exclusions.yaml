@@ -1,0 +1,22 @@
+# Link pairs ignored by the TSID self-collision task (same pairs as TIAGo Pro, single arm)
+collision_exclusions:
+  # Adjacent arm links
+  - [arm_1_link, arm_2_link]
+  - [arm_2_link, arm_3_link]
+  - [arm_3_link, arm_4_link]
+  - [arm_4_link, arm_5_link]
+  - [arm_5_link, arm_6_link]
+  - [arm_6_link, arm_7_link]
+  # First links against the base the arm is mounted on
+  - [arm_1_link, base_link]
+  - [arm_2_link, base_link]
+  - [arm_root_link, arm_1_link]
+  - [arm_root_link, arm_2_link]
+  - [arm_root_link, base_link]
+  # Gripper against the wrist
+  - [gripper_base_link, arm_6_link]
+  - [gripper_base_link, arm_7_link]
+  # Non-adjacent links whose ellipsoids overlap by construction
+  - [arm_2_link, arm_5_link]
+  - [arm_4_link, arm_7_link]
+  - [arm_5_link, arm_7_link]
