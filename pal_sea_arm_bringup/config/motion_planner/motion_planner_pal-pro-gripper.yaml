@@ -1,0 +1,8 @@
+/**:
+  ros__parameters:
+    motion_planner:
+      dt: 0.02
+      motion_deadline_tolerance: 2.0
+      # MoveIt groups used to plan the approach to a motion's first waypoint.
+      # Each motion needs a group that contains all of its joints.
+      planning_groups: ["arm", "gripper", "arm_gripper"]
