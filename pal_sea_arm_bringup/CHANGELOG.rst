@@ -11,8 +11,8 @@ Changelog for package pal_sea_arm_bringup
 * Restructure launch files pal-sea-arm-bringup
 * Contributors: David ter Kuile, davidterkuile
 
-Forthcoming
------------
+2.10.4 (2026-12-17)
+-------------------
 * Allow play_motion2 motions with arm and gripper joints
   play_motion2 only plans the approach for a motion if one of
   motion_planner.planning_groups contains all of the motion's joints.
