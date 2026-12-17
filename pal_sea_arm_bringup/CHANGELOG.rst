@@ -11,6 +11,20 @@ Changelog for package pal_sea_arm_bringup
 * Restructure launch files pal-sea-arm-bringup
 * Contributors: David ter Kuile, davidterkuile
 
+Forthcoming
+-----------
+* Allow play_motion2 motions with arm and gripper joints
+  play_motion2 only plans the approach for a motion if one of
+  motion_planner.planning_groups contains all of the motion's joints.
+  The planner config only listed "arm", so motions including
+  gripper_finger_joint failed with "No valid move groups found".
+  Add a pal-pro-gripper planner config listing the arm, gripper and
+  arm_gripper groups. The arm standalone play_motion2 launch now takes
+  end_effector and loads motion_planner\_<end_effector>.yaml when it
+  exists, falling back to motion_planner.yaml otherwise.
+  Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Luca Marchionni
+
 2.10.3 (2026-11-27)
 -------------------
 
